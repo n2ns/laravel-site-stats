@@ -1,4 +1,4 @@
-# N2N Stats
+# Laravel Site Stats
 
 Cookieless web analytics for Laravel, for a single site or for many. Install it in a site's own
 Laravel app to count that site in its own database and admin, or run one Laravel app that counts any

@@ -78,7 +78,7 @@ class ServerEventController
         try {
             $record();
         } catch (Throwable $e) {
-            Log::warning('N2N Stats: failed to record a server event', ['exception' => $e::class]);
+            Log::warning('Laravel Site Stats: failed to record a server event', ['exception' => $e::class]);
         }
 
         return new Response('', 204);

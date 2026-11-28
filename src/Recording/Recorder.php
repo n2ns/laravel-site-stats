@@ -231,7 +231,7 @@ class Recorder
             try {
                 $this->countClosedVisit($visit);
             } catch (Throwable $e) {
-                Log::warning('N2N Stats: failed to close a visit', ['exception' => $e::class]);
+                Log::warning('Laravel Site Stats: failed to close a visit', ['exception' => $e::class]);
             }
         }
 

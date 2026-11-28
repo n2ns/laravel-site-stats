@@ -15,7 +15,7 @@ class TokenCommand extends Command
         {--site=* : Public id of a site the token may read (repeatable; none = all sites)}
         {--id= : Token id (revoke)}';
 
-    protected $description = 'Manage the read API tokens of N2N Stats';
+    protected $description = 'Manage the read API tokens of Laravel Site Stats';
 
     public function handle(): int
     {

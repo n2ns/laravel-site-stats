@@ -1,6 +1,6 @@
 # Privacy
 
-N2N Stats is built so that a website can measure its traffic without cookies and without keeping
+Laravel Site Stats is built so that a website can measure its traffic without cookies and without keeping
 personal data. This page lists exactly what it processes and stores. It describes the software;
 it is not legal advice, and each site owner remains responsible for their own privacy policy.
 
@@ -100,7 +100,7 @@ the counts of requested custom events can be read by anyone; they contain no vis
 
 Adapt this to your setup (for example, change the country sentence to how you find the country, or remove it):
 
-> We use N2N Stats, a self-hosted analytics tool, to count visits to this website. It does not use
+> We use Laravel Site Stats, a self-hosted analytics tool, to count visits to this website. It does not use
 > cookies or store anything in your browser. When you open a page, your IP address and browser
 > identification are combined with a random value that changes every day into a one-way hash, which
 > lets us count unique visitors per day; neither your IP address nor your browser identification is

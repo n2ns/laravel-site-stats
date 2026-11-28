@@ -1,12 +1,12 @@
-# N2N Stats (n2ns/laravel-site-stats) design
+# Laravel Site Stats (n2ns/laravel-site-stats) design
 
-N2N Stats is an open-source, cookieless web analytics package for Laravel, for a single site or for many: installed in a site's own Laravel app it counts that site in its own database and admin; one installation can also count any number of other websites. Only daily aggregates are kept. This document records how the package works and why. Where it and the code disagree, the code is right.
+Laravel Site Stats is an open-source, cookieless web analytics package for Laravel, for a single site or for many: installed in a site's own Laravel app it counts that site in its own database and admin; one installation can also count any number of other websites. Only daily aggregates are kept. This document records how the package works and why. Where it and the code disagree, the code is right.
 
 ## 1. Scope
 
 | Topic | Design |
 | --- | --- |
-| Form | Laravel package `n2ns/laravel-site-stats`, product name N2N Stats, Apache-2.0 |
+| Form | Laravel package `n2ns/laravel-site-stats`, product name Laravel Site Stats, Apache-2.0 |
 | Data | Page views (with page title, page type and content group), sources, entry and exit pages, landing pages per source, page-to-page moves, outbound clicks, downloads, custom events (name, label, target), AI referrals and AI fetches, unique visitors, the site language version of each page. Conversions, revenue and funnels are not part of this version |
 | Unique visitors | No cookies: `sha256(daily salt + site public id + IP + User-Agent)`. The salt is random per day and deleted within 48 hours after the day ends |
 | User interface | A built-in dashboard in English and Simplified Chinese (access decided by the host app's `viewStats` gate) that can be turned off, optional Filament pages built from native Filament components (statistics page, Sites resource, widgets), a read-only JSON API, an optional public counts endpoint |

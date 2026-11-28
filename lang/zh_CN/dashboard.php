@@ -1,10 +1,10 @@
 <?php
 
 return [
-    'brand' => 'N2N Stats',
+    'brand' => 'Laravel Site Stats',
     'back' => '返回',
     'nav' => ['main' => '主导航', 'dashboard' => '统计面板', 'sites' => '站点配置'],
-    'footer' => '数据仅供参考。N2N Stats 不使用 Cookie，也不使用浏览器存储；不保存 IP 地址和 User-Agent。访客按天计数，每天使用新的随机盐值，因此同一个人不会在不同日期或不同站点之间被识别：一段时间内的“访客”是每日独立访客数之和。跳出率和访问时长只统计已结束的访问。',
+    'footer' => '数据仅供参考。Laravel Site Stats 不使用 Cookie，也不使用浏览器存储；不保存 IP 地址和 User-Agent。访客按天计数，每天使用新的随机盐值，因此同一个人不会在不同日期或不同站点之间被识别：一段时间内的“访客”是每日独立访客数之和。跳出率和访问时长只统计已结束的访问。',
 
     'toolbar' => '站点与日期范围',
     'site' => '站点',

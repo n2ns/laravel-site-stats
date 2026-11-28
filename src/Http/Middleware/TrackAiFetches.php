@@ -52,7 +52,7 @@ class TrackAiFetches
                 default => null,
             };
         } catch (Throwable $e) {
-            Log::warning('N2N Stats: failed to count an AI fetch', ['exception' => $e::class]);
+            Log::warning('Laravel Site Stats: failed to count an AI fetch', ['exception' => $e::class]);
         }
     }
 

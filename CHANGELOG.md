@@ -1,10 +1,15 @@
 # Changelog
 
-All notable changes to N2N Stats are listed here. The format follows
+All notable changes to Laravel Site Stats are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Changed
+
+- The product is called Laravel Site Stats, matching the package name `n2ns/laravel-site-stats`, instead of N2N Stats: in the
+  dashboard and Filament pages, command output, log messages, the tracking script header and the documentation.
 
 ## [0.1.12] - 2026-11-13
 

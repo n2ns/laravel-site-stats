@@ -27,7 +27,7 @@ class CountryLookup
             $record = $this->reader->get($ip);
         } catch (Throwable $e) {
             // A missing or unreadable file (e.g. while it is being replaced) only loses the country, never the event.
-            Log::warning('N2N Stats: country database lookup failed', ['exception' => $e::class]);
+            Log::warning('Laravel Site Stats: country database lookup failed', ['exception' => $e::class]);
 
             return null;
         }

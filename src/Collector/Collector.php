@@ -42,7 +42,7 @@ class Collector
             $this->process($payload, $client);
         } catch (Throwable $e) {
             // Only the exception class: messages of query exceptions contain bound values (visitor hashes, paths).
-            Log::warning('N2N Stats: failed to record an event', ['type' => $payload->type, 'exception' => $e::class]);
+            Log::warning('Laravel Site Stats: failed to record an event', ['type' => $payload->type, 'exception' => $e::class]);
         }
     }
 

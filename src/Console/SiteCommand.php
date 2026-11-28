@@ -22,7 +22,7 @@ class SiteCommand extends Command
         {--site= : Public id of the site (update, delete, key)}
         {--force : Delete without asking}';
 
-    protected $description = 'Manage the sites tracked by N2N Stats';
+    protected $description = 'Manage the sites tracked by Laravel Site Stats';
 
     public function handle(): int
     {

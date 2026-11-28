@@ -1,6 +1,6 @@
 # Security policy
 
-N2N Stats receives requests from the public internet and guards a dashboard and an API, so we take
+Laravel Site Stats receives requests from the public internet and guards a dashboard and an API, so we take
 security reports seriously.
 
 ## Reporting a vulnerability

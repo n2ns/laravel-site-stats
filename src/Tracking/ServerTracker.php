@@ -48,7 +48,7 @@ class ServerTracker
                 default => null,
             };
         } catch (Throwable $e) {
-            Log::warning('N2N Stats: failed to count a server-side '.$kind, ['exception' => $e::class]);
+            Log::warning('Laravel Site Stats: failed to count a server-side '.$kind, ['exception' => $e::class]);
         }
     }
 

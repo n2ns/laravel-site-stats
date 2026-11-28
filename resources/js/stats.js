@@ -1,4 +1,4 @@
-/*! N2N Stats | Apache-2.0 | cookieless: no cookies, no browser storage */
+/*! Laravel Site Stats | Apache-2.0 | cookieless: no cookies, no browser storage */
 (function (w, d) {
   'use strict';
   var script = d.currentScript || d.querySelector('script[data-site]');

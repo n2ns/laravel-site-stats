@@ -4,7 +4,7 @@
 from mmdb_writer import MMDBWriter
 from netaddr import IPSet
 
-writer = MMDBWriter(ip_version=6, ipv4_compatible=True, database_type='Test-Country', description={'en': 'N2N Stats test country database'})
+writer = MMDBWriter(ip_version=6, ipv4_compatible=True, database_type='Test-Country', description={'en': 'Laravel Site Stats test country database'})
 writer.insert_network(IPSet(['198.51.100.0/24']), {'country': {'iso_code': 'FR'}})
 writer.insert_network(IPSet(['2001:db8::/32']), {'country': {'iso_code': 'JP'}})
 writer.insert_network(IPSet(['192.0.2.0/24']), {'continent': {'code': 'EU'}})

@@ -14,7 +14,7 @@ class InstallCommand extends Command
         {--site= : Name of a site to create for this app\'s own pages (single site)}
         {--domain=* : Its domains, with --site (repeatable)}';
 
-    protected $description = 'Publish the N2N Stats config, run its migrations and show the next steps';
+    protected $description = 'Publish the Laravel Site Stats config, run its migrations and show the next steps';
 
     public function handle(): int
     {
@@ -100,7 +100,7 @@ class InstallCommand extends Command
     private function printHostSteps(?Site $site): void
     {
         $this->newLine();
-        $this->components->info('N2N Stats is installed. Next steps:');
+        $this->components->info('Laravel Site Stats is installed. Next steps:');
         $this->line('  1. Allow your admins to see the statistics, e.g. in AppServiceProvider::boot():');
         $this->line("       Gate::define('viewStats', fn (\$user) => \$user->is_admin);");
         $this->line('  2. Make sure the Laravel scheduler runs every minute (stats:maintain is scheduled every 5 minutes):');

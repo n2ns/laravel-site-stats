@@ -41,7 +41,7 @@ final class Stats
             try {
                 $model = Route::has('stats.script') ? Site::forHost($host) : null;
             } catch (Throwable $e) {
-                Log::warning('N2N Stats: failed to find the site for the script tag', ['exception' => $e::class]);
+                Log::warning('Laravel Site Stats: failed to find the site for the script tag', ['exception' => $e::class]);
                 $model = null;
             }
             // The tag's URL follows the request host, so a pinned site gets a tag only on its own domains.
