@@ -82,7 +82,7 @@ they have no visitor.
 ## Where the data lives
 
 All data is stored in the database of the site owner's own Laravel application. Nothing is sent
-to Datafrog LLC or any other third party, and no IP address is sent to a geolocation service.
+to third parties, and no IP address is sent to a geolocation service.
 In client mode, a Laravel site sends AI fetch events (fetcher name and path) and, if it counts
 page views or events on the server, the details listed above only to the host configured by its
 owner, which uses the IP address and User-Agent only to compute the hash.

@@ -10,8 +10,7 @@ on page and AI fetches, and stores **only daily aggregates**.
 [![CI](https://img.shields.io/github/actions/workflow/status/n2ns/laravel-site-stats/ci.yml?branch=main&label=CI)](https://github.com/n2ns/laravel-site-stats/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/n2ns/laravel-site-stats)](https://github.com/n2ns/laravel-site-stats/blob/main/LICENSE)
 
-`n2ns/laravel-site-stats` is made by [Datafrog LLC](https://datafrog.io) as part of
-[N2NS Lab](https://n2ns.com).
+Built by [N2NS Lab](https://n2ns.com).
 
 ## Why
 
