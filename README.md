@@ -589,4 +589,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately 
 
 ## License
 
-[Apache-2.0](LICENSE). Copyright 2026 Datafrog LLC.
+[Apache-2.0](LICENSE).
