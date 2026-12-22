@@ -10,8 +10,6 @@ on page and AI fetches, and stores **only daily aggregates**.
 [![CI](https://img.shields.io/github/actions/workflow/status/n2ns/laravel-site-stats/ci.yml?branch=main&label=CI)](https://github.com/n2ns/laravel-site-stats/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/n2ns/laravel-site-stats)](https://github.com/n2ns/laravel-site-stats/blob/main/LICENSE)
 
-Built by [N2NS Lab](https://n2ns.com).
-
 ## Why
 
 - **No cookies, no browser storage.** The tracking script never reads or writes cookies,
@@ -590,3 +588,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately 
 ## License
 
 [Apache-2.0](LICENSE).
+
+---
+
+Built by [N2NS Lab](https://n2ns.com).
