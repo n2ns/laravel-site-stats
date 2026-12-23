@@ -452,7 +452,7 @@ test('reports time on page and the deepest scroll when the page is hidden, and o
   layout(window, { height: 5000, scrolled: 0 });
   now += 42_000;
   setVisibility(window, 'hidden');
-  assert.deepEqual(engagements(), [{ s: 'SITE1', t: 'engagement', u: 'https://www.example.com/start?utm_source=news', w: 0, e: 42, sp: 25 }]);
+  assert.deepEqual(engagements(), [{ s: 'SITE1', t: 'engagement', u: 'https://www.example.com/start?utm_source=news', w: window.screen.width, e: 42, sp: 25 }]);
 
   now += 600_000; // hidden time does not count
   setVisibility(window, 'visible');
@@ -460,7 +460,7 @@ test('reports time on page and the deepest scroll when the page is hidden, and o
   layout(window, { height: 5000, scrolled: 4000 });
   window.dispatchEvent(new window.Event('scroll'));
   window.dispatchEvent(new window.Event('pagehide'));
-  assert.deepEqual(engagements()[1], { s: 'SITE1', t: 'engagement', u: 'https://www.example.com/start?utm_source=news', w: 0, e: 60, sp: 100, e0: 42, sp0: 25 });
+  assert.deepEqual(engagements()[1], { s: 'SITE1', t: 'engagement', u: 'https://www.example.com/start?utm_source=news', w: window.screen.width, e: 60, sp: 100, e0: 42, sp0: 25 });
 
   window.dispatchEvent(new window.Event('pagehide'));
   assert.equal(engagements().length, 2, 'nothing new, nothing sent');

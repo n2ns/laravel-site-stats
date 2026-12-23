@@ -5,6 +5,6 @@
     "test": "node --test js-tests/*.test.mjs"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^31.3.0"
   }
 }
