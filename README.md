@@ -1,44 +1,40 @@
 # Laravel Site Stats
 
-Cookieless web analytics for Laravel, for a single site or for many. Install it in a site's own
-Laravel app to count that site in its own database and admin, or run one Laravel app that counts any
-number of websites. It collects page views, sources, outbound clicks, downloads, custom events, time
-on page and AI fetches, and stores **only daily aggregates**.
+Self-hosted, cookieless analytics for Laravel. Track page views, traffic sources, clicks, downloads, custom events and AI fetches in your own database. Use one Laravel app for its own traffic or as a collector for several websites.
 
-[![Packagist version](https://img.shields.io/packagist/v/n2ns/laravel-site-stats)](https://packagist.org/packages/n2ns/laravel-site-stats)
-[![Packagist downloads](https://img.shields.io/packagist/dt/n2ns/laravel-site-stats)](https://packagist.org/packages/n2ns/laravel-site-stats)
-[![CI](https://img.shields.io/github/actions/workflow/status/n2ns/laravel-site-stats/ci.yml?branch=main&label=CI)](https://github.com/n2ns/laravel-site-stats/actions/workflows/ci.yml)
-[![license](https://img.shields.io/github/license/n2ns/laravel-site-stats)](https://github.com/n2ns/laravel-site-stats/blob/main/LICENSE)
+[![Packagist](https://img.shields.io/packagist/v/n2ns/laravel-site-stats?style=flat&label=Packagist&color=007ec6)](https://packagist.org/packages/n2ns/laravel-site-stats)
+[![Downloads](https://img.shields.io/packagist/dt/n2ns/laravel-site-stats?style=flat&label=Downloads&color=2ea44f)](https://packagist.org/packages/n2ns/laravel-site-stats)
+[![CI](https://img.shields.io/github/actions/workflow/status/n2ns/laravel-site-stats/ci.yml?branch=main&style=flat&label=CI)](https://github.com/n2ns/laravel-site-stats/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/n2ns/laravel-site-stats?style=flat&label=License&color=64748b)](https://github.com/n2ns/laravel-site-stats/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/n2ns/laravel-site-stats?style=flat&label=Stars&color=e3b341&logo=github)](#-star-history)
+
+[Install](#installation) · [One Laravel site](#single-site-count-the-app-itself) · [Multiple sites](#multiple-sites-one-app-counts-many-websites) · [Dashboard](#dashboard) · [Privacy](PRIVACY.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.png">
+  <img src="docs/images/stats-light.png" alt="Laravel Site Stats dashboard with monthly totals, metric changes and daily traffic compared with the previous period">
+</picture>
+
+*The built-in dashboard with sample traffic. [See the visitor report and mobile layout](#dashboard).*
 
 ## Why
 
-- **No cookies, no browser storage.** The tracking script never reads or writes cookies,
-  `localStorage` or `sessionStorage`, so there is nothing to ask consent for in a cookie banner.
-- **Aggregates only.** There is no table of individual page views. Every report is a daily
-  counter (page views, visits, visitors, bounces, …) per site, page, source, country, device and so on.
-- **No personal data kept.** IP addresses and User-Agent strings are used for a moment to compute a
-  hash and are never stored. The hash uses a random salt that changes every day and is deleted
-  within 48 hours after the day ends, so a visitor cannot be followed across days or across sites.
-- **Single site or many.** Count a Laravel app's own pages, with the data in its own database and the
-  statistics in its own admin; or let one installation count many websites with one line of script
-  each (they do not have to be Laravel apps). Both work in the same installation.
-- **Self-hosted, no third parties.** Data stays on your server. Country comes from your CDN's
-  request header or from a country database file on your own server; no IP address is ever sent to
-  a geolocation service.
+- **One site or many.** Add the Blade directive to your Laravel layout or embed a script on sites built with other frameworks. Both can use the same installation.
+- **Your own dashboard.** View daily reports in the [built-in dashboard](#dashboard), add [Filament pages](#filament) or query the [read API](#read-api).
+- **No cookies or browser storage.** The tracking script does not read or write cookies, `localStorage` or `sessionStorage`.
+- **Local country lookup.** Read a country header from your CDN or use a local country database. The package does not call an external geolocation service.
 
-### What is and isn't collected
+### What is stored
 
-| Collected (as daily counts) | Not collected |
+| Data | Retention |
 | --- | --- |
-| Page path (without query string or fragment), page title, page type and content group | IP addresses |
-| Referrer host, UTM parameters, source type | Full User-Agent strings |
-| Country (from a CDN header or a local country database) | Cookies or any browser storage |
-| Device class, browser, operating system, browser language, site language version | Individual page views or sessions |
-| Outbound link, download and event targets (without query string) | Identifiers that last longer than a day |
-| Custom event names and labels; moves between pages within a visit | Anything about a visitor across days or sites |
-| AI fetcher requests (server side) | |
+| Daily counts by page, referrer, campaign, country, device and language, plus events and page transitions | Indefinitely by default. Set `retention_days` to limit this. |
+| Daily salts and visitor hashes used to count unique visitors | Removed within 48 hours after the site's day ends when the scheduler runs normally. |
+| Visits in progress, including the visitor hash, activity times, page count, entry and exit pages, source and device details | Closed and removed by scheduled maintenance after 30 minutes of inactivity by default. |
 
-See [PRIVACY.md](PRIVACY.md) for the full list and a paragraph you can adapt for your privacy policy.
+The collector processes IP addresses and User-Agent strings to compute a visitor hash specific to each site and day. The statistics tables store neither the raw IP address nor the full User-Agent string. In client mode, a Laravel site forwards request details to your statistics server.
+
+See the [data model](#data-model) for table contents and [privacy guide](PRIVACY.md) for the full data flow and sample privacy notice.
 
 ## Requirements
 
@@ -61,9 +57,7 @@ and prints the next steps. The app that stores the data runs in **host mode** (t
    until you define it, for example in `AppServiceProvider::boot()`:
 
    ```php
-   use Illuminate\Support\Facades\Gate;
-
-   Gate::define('viewStats', fn ($user) => $user->is_admin);
+   \Illuminate\Support\Facades\Gate::define('viewStats', fn ($user) => $user->is_admin);
    ```
 
 2. **Run the scheduler.** The package schedules `stats:maintain` every five minutes. It ends visits
@@ -97,7 +91,7 @@ The site is the Laravel app the package is installed in. The script and the coll
 the app's own domain, the data is in its own database, and the statistics are in its own dashboard
 or Filament admin; nothing is sent to another server.
 
-1. Create the site while installing (or later with `stats:site create`):
+1. Register the domain you will visit. Replace `example.com` with your site’s hostname. You can pass these options during installation or run the command again afterwards.
 
    ```bash
    php artisan stats:install --site="Example" --domain=example.com    # add --force in production
@@ -119,8 +113,9 @@ or Filament admin; nothing is sent to another server.
    @statsScript(['data-pageviews' => 'off'])
    ```
 
-4. Look at the statistics at `/stats`, or in your Filament admin with the [plugin](#filament) and
-   `STATS_DASHBOARD_ENABLED=false`. With a single site there is no site switcher.
+4. **Verify a page view.** Visit a tracked page on the registered domain in a regular browser. The script skips `localhost`, `127.0.0.1`, `[::1]` and automated browsers. Sign in as a user allowed by `viewStats`, open `/stats` and look for the path in **Pages** for today. If you use the [Filament plugin](#filament) with `STATS_DASHBOARD_ENABLED=false`, open the report in Filament instead.
+
+⭐ If you use the dashboard to understand your site traffic, [star Laravel Site Stats on GitHub](https://github.com/n2ns/laravel-site-stats).
 
 ## Multiple sites: one app counts many websites
 
@@ -167,7 +162,8 @@ Each counted website, in either setup, is a site with these settings (`stats:sit
 - **Domains** are the hostnames allowed to send data for the site. `example.com` also accepts
   `www.example.com`; `*.example.com` accepts `example.com` and every subdomain. Events from other
   hosts, from `localhost` and from IP addresses are dropped.
-- **Testing locally**: the script sends nothing on `localhost` or an IP address. Open the page
+- **Testing locally**: the script skips `localhost`, `127.0.0.1` and `[::1]`.
+  The collector rejects page URLs with IP addresses or `.localhost` hostnames. Open the page
   under a hostname that resolves to your machine, such as `127.0.0.1.nip.io`, and add that hostname
   to the site's domains.
 - **Timezone** decides where a day starts and ends for the site's daily aggregates (default `UTC`).
@@ -179,18 +175,19 @@ Each counted website, in either setup, is a site with these settings (`stats:sit
 - **Public counts** (`--public-counts`, off by default): lets anyone read the all-time view and event
   counts of the site's pages without a token, see [Public counts](#public-counts).
 
-Other actions:
+Use `php artisan stats:site list` to find the site's public ID. Replace `<public id>` in the examples with that value. Sites can also be added and edited on the dashboard.
+
+**Updating a site** with `--domain`, `--locale` or `--exclude-path` replaces the corresponding list. Include all values you want to keep.
 
 ```bash
-php artisan stats:site list
-php artisan stats:site update --site=<public id> --name="New name" --domain=example.com --timezone=UTC
-php artisan stats:site delete --site=<public id>          # asks first; --force skips the question
-php artisan stats:site key --site=<public id>             # server key for client mode, see below
+php artisan stats:site update --site="<public id>" --name="New name" --domain=example.com --timezone=UTC
 ```
 
-`update` replaces the domain, site language and excluded path lists when any `--domain`, `--locale` or
-`--exclude-path` is given. `delete` removes the site and all
-of its statistics. Sites can also be added and edited on the dashboard.
+**Deleting a site removes all its statistics.** The command asks for confirmation unless you pass `--force`.
+
+```bash
+php artisan stats:site delete --site="<public id>"
+```
 
 ## The tracking script
 
@@ -227,7 +224,7 @@ chance to render the new page, so the new title and meta tags are the ones sent:
 window.n2nStats('signup', { label: 'pro-plan', target: '/checkout' });
 ```
 
-or without JavaScript, by marking an element; a click sends the event, and when the element is or
+or without writing custom JavaScript, by marking an element; a click sends the event, and when the element is or
 is inside a link, the link (internal links too) is sent as its target:
 
 ```html
@@ -290,10 +287,10 @@ Three things can be counted by your Laravel app itself instead of the browser:
 - **On another Laravel site**, install the same package in **client mode**. It creates no tables
   and only sends these events to the host (for page views and events together with the visitor's IP
   address and User-Agent, which the host needs for the daily visitor hash and does not store).
-  Create a server key on the host:
+  Create a server key on the host. **This immediately invalidates any previous key for that site.**
 
   ```bash
-  php artisan stats:site key --site=<public id>
+  php artisan stats:site key --site="<public id>"
   ```
 
   The key is shown once, together with the lines for the client's `.env`:
@@ -318,10 +315,15 @@ use N2ns\Stats\Http\Middleware\TrackPageviews;
 })
 ```
 
-In client mode everything is sent after the response has been delivered, with a 2-second timeout;
-failures are logged and never affect the page.
+Client mode sends server-side events after the response, with a two-second timeout by default.
+The client logs exceptions but does not check the collector's HTTP status.
 
 ## Dashboard
+
+<p align="center">
+  <img src="docs/images/reports.png" width="70%" alt="Visitors report showing the geographic distribution of sample traffic">
+  <img src="docs/images/stats-mobile.png" width="23%" alt="Dashboard metrics arranged in two columns on a phone">
+</p>
 
 Open `/stats` (the `dashboard_path`) on your app's domain (unless `dashboard_enabled` is off, e.g. for
 apps that use the [Filament](#filament) pages instead). It is plain server-rendered Blade with
@@ -387,7 +389,7 @@ standalone pages from their menu, and set `dashboard_back_url` to come back.
 
 ## Filament
 
-If your app uses [Filament](https://filamentphp.com), register the plugin in your panel:
+If your app uses [Filament](https://filamentphp.com) 5, register the plugin in your panel:
 
 ```php
 use N2ns\Stats\Filament\StatsPlugin;
@@ -419,15 +421,15 @@ STATS_DASHBOARD_ENABLED=false
 
 ## Read API
 
-A read-only JSON API is served on the collector domain. Create a token:
+The collector domain serves a read-only JSON API. Replace `<public id>` with a site ID from `php artisan stats:site list`. Repeat `--site` for multiple sites. Omitting it grants access to all sites.
 
 ```bash
-php artisan stats:token create --name="Reporting" --site=<public id>   # repeat --site, or omit it for all sites
-php artisan stats:token list
-php artisan stats:token revoke --id=<token id>
+php artisan stats:token create --name="Reporting" --site="<public id>"
 ```
 
-The token is shown only once; only its SHA-256 hash is stored. Send it as a bearer token:
+The command shows the token once and stores its SHA-256 hash. To revoke a token, find its ID with `php artisan stats:token list` and run `php artisan stats:token revoke --id="<token id>"` with that ID.
+
+Send the token as a bearer token to read reports.
 
 | Endpoint | Returns |
 | --- | --- |
@@ -462,7 +464,7 @@ curl -H "Authorization: Bearer $STATS_TOKEN" \
 ## Public counts
 
 To show view or like counts on your own pages, turn on public counts for the site
-(`stats:site update --site=<public id> --public-counts`, or on the dashboard). Then anyone can read
+(`stats:site update --site="<public id>" --public-counts`, or on the dashboard). Then anyone can read
 all-time numbers without a token:
 
 ```bash
@@ -510,7 +512,7 @@ Publish the file with `php artisan vendor:publish --tag=stats-config`. Main opti
 
 ## Data model
 
-All tables use the `table_prefix`. Daily tables are bucketed by the site's timezone.
+All tables use the `table_prefix`. Daily tables are grouped by the site's timezone. The retention periods below assume the scheduler is running and use the default visit timeout.
 
 | Table | Contents | Kept |
 | --- | --- | --- |
@@ -523,8 +525,8 @@ All tables use the `table_prefix`. Daily tables are bucketed by the site's timez
 | `stats_daily_transitions` | Per move from one page to another: count, visitors | `retention_days` |
 | `stats_daily_dimensions` | Per country, device, browser, OS, browser language, site language: visits, visitors, page views | `retention_days` |
 | `stats_daily_events` | Outbound clicks, downloads, custom events and AI fetches per name, label, target and page: count, visitors | `retention_days` |
-| `stats_salts` | The random salt of each day | Two days |
-| `stats_uniques` | Visitor hashes already counted per day and report row | Two days |
+| `stats_salts` | The random salt of each day | Within 48 hours after the local day ends |
+| `stats_uniques` | Visitor hashes already counted per day and report row | Within 48 hours after the local day ends |
 | `stats_visits` | Visits in progress (hash, start, last activity, page views, entry and exit page, source, device class, browser, OS, country, language) | Until 30 minutes idle |
 
 ## How the metrics are defined
@@ -556,10 +558,9 @@ All tables use the `table_prefix`. Daily tables are bucketed by the site's timez
 - **Scroll depth:** the deepest point of the page that was in view, as a percentage of the page
   height; a page that fits on the screen counts as 100%. A page that was never visible (opened in a
   background tab and closed unseen) reports nothing.
-- **Visit duration** includes the time on the last page when the script reported it.
-- **Visit duration:** the time between the first and the last activity of a visit; the total of
-  ended visits is stored, and the average is derived from it. A single page view without further
-  events lasts 0 seconds.
+- **Visit duration** runs from the first to the last recorded activity, including a final page
+  report received while the visit is open. A single page view with no later activity lasts
+  0 seconds. The average uses the total duration of ended visits.
 - Bounces, durations, exit pages, page views per country, device, browser, OS and browser language,
   and the page views after an entry page are counted when a visit ends (30 minutes after its last
   activity), so the most recent figures fill in with a delay.
@@ -578,12 +579,27 @@ All tables use the `table_prefix`. Daily tables are bucketed by the site's timez
 - **No conversions or revenue yet.** Goals, funnels and revenue tracking are not part of this version.
 - With the script alone, visitors without JavaScript are not counted, and a page that loads the
   script is counted whatever its HTTP status unless it carries `<meta name="n2n-stats:skip">`. Use the
-  `TrackPageviews` middleware for server-side page views. Crawlers other than AI fetchers are never counted.
+  `TrackPageviews` middleware for server-side page views. Requests matching the bot filter are excluded from page views.
+  Recognized AI fetches are tracked separately.
 
 ## Contributing and security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately as described in
 [SECURITY.md](SECURITY.md).
+
+## More from N2NS Lab
+
+- [Laravel SaaS Kit](https://github.com/n2ns/laravel-saas-kit) — Start a Laravel 12 product site with a catalog, billing and an admin panel.
+- [n2n-aidesk](https://github.com/n2ns/n2n-aidesk) — Add AI support chat to a website and hand conversations to staff through Telegram.
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#n2ns/laravel-site-stats&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=n2ns/laravel-site-stats&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=n2ns/laravel-site-stats&amp;type=Date" alt="Laravel Site Stats Star History" width="100%">
+  </picture>
+</a>
 
 ## License
 
